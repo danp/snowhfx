@@ -11,12 +11,12 @@ Every hour, a system of mine runs:
 ``` shell
 scraperlite -db snow.db https://www.halifax.ca/transportation/winter-operations/service-updates \
   clearingOps.html '#tablefield-wrapper-paragraph-125991-field_table-0' \
-  updateTime.txt '#tablefield-paragraph-125991-field_table-0 > thead > tr > th.row_0.col_1.c-table__cell' \
+  updateTime.txt '#tablefield-paragraph-125991-field_table-0 > tbody > tr:nth-child(2) > td.row_1.col_0.c-table__cell' \
   serviceUpdate.txt '#tablefield-paragraph-125991-field_table-0 > tbody > tr:nth-child(2) > td.row_1.col_1.c-table__cell' \
-  endTime.txt '#tablefield-paragraph-125991-field_table-0 > tbody > tr:nth-child(3) > td.row_2.col_1.c-table__cell'
+  endTime.txt '#tablefield-paragraph-126041-field_table-0 > tbody > tr:nth-child(2) > td.row_1.col_0.c-table__cell'
 ```
 
-This uses [scraperlite](https://github.com/danp/scraperlite) to scrape key parts of the [Halifax Winter Operations Service Updates](https://www.halifax.ca/transportation/winter-operations/service-updates) page, such as weather event end times.
+This uses [scraperlite](https://github.com/danp/scraperlite) to scrape key parts of the [Halifax Winter Operations Service Updates](https://www.halifax.ca/transportation/winter-operations/service-updates) page. The update time and service message are in the snow clearing table; the weather event end time is in a separate table.
 
 The output of that is visible [here](https://hrm.datasette.danp.net/snow), in the `observations` and `contents` tables.
 
