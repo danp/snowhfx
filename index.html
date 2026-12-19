@@ -46,6 +46,12 @@
         --control-border: #3a424d;
         --toggle-active: #5b6b80;
       }
+      #map {
+        background-color: #202124;
+      }
+      #map .leaflet-tile-pane {
+        filter: invert(1) hue-rotate(180deg) saturate(0.6) contrast(0.85);
+      }
     }
     /* Header styling */
     .header {
@@ -717,31 +723,10 @@
     let savedState = loadMapState();
 
     // Add an OpenStreetMap basemap.
-    const lightTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    });
-    const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    });
-
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    function setBasemap(isDark) {
-      if (isDark) {
-        map.removeLayer(lightTiles);
-        darkTiles.addTo(map);
-      } else {
-        map.removeLayer(darkTiles);
-        lightTiles.addTo(map);
-      }
-    }
-    setBasemap(prefersDark.matches);
-    if (prefersDark.addEventListener) {
-      prefersDark.addEventListener('change', (event) => setBasemap(event.matches));
-    } else if (prefersDark.addListener) {
-      prefersDark.addListener((event) => setBasemap(event.matches));
-    }
+    }).addTo(map);
 
     function formatRelativeTimestamp(timestamp) {
       if (!timestamp) return '';
