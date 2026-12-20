@@ -240,7 +240,7 @@ func parseUpdateTime(txt string, t time.Time) (_ time.Time, ok bool) {
 				if parsed.After(t) {
 					if !format.hasDate {
 						parsed = parsed.AddDate(0, 0, -1)
-					} else if !format.hasYear {
+					} else if !format.hasYear && (month != t.Month() || day != t.Day()) {
 						parsed = parsed.AddDate(-1, 0, 0)
 					}
 				}
